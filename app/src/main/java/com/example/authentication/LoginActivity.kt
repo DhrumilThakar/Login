@@ -7,7 +7,6 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.authentication.ForgotPasswordActivity
 import com.example.authentication.RegisterActivity
 
 class LoginActivity : AppCompatActivity() {
@@ -15,12 +14,10 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        // Find views once in onCreate
         val emailInput = findViewById<EditText>(R.id.emailInput)
         val passwordInput = findViewById<EditText>(R.id.passwordInput)
         val loginBtn = findViewById<Button>(R.id.loginBtn)
         val toRegister = findViewById<TextView>(R.id.toRegister)
-        val toForgot = findViewById<TextView>(R.id.toForgot) // Find the "Forgot Password?" TextView
 
         loginBtn.setOnClickListener {
             val email = emailInput.text.toString()
@@ -40,12 +37,6 @@ class LoginActivity : AppCompatActivity() {
         toRegister.setOnClickListener {
             // Create an Intent to start RegisterActivity
             val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
-        }
-
-        // Set OnClickListener for the "Forgot Password?" TextView
-        toForgot.setOnClickListener {
-            val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)
         }
     }
