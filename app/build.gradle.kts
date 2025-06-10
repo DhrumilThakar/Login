@@ -62,4 +62,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(libs.material) // Or the latest version
+    implementation(platform("com.google.firebase:firebase-bom:33.1.2")) // Add the Firebase BOM
+    implementation("com.google.firebase:firebase-firestore-ktx")
 }

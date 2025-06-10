@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.authentication">
 
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -24,9 +25,14 @@
 
         <!-- RegisterActivity declaration -->
         <activity
-            android:name="com.example.authentication.RegisterActivity"
             android:exported="true"
-            android:label="Register" />
+            android:label="Register"
+            android:name=".RegisterActivity" />
+        <!-- ForgotPasswordActivity declaration -->
+        <activity
+            android:exported="true"
+            android:label="Forgot Password"
+            android:name=".ForgotPasswordActivity" />
 
     </application>
 

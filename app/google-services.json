@@ -12,7 +12,12 @@
           "package_name": "com.example.authentication"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "892380874908-k6g87bdi5kpoub6dics22h7mpoftf9hj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCCZfPCgVKRJR2JIEa734COX20wVOJlgpM"
@@ -20,7 +25,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "892380874908-k6g87bdi5kpoub6dics22h7mpoftf9hj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
