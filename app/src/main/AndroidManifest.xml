@@ -22,6 +22,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".DashboardActivity" />
 
         <!-- RegisterActivity declaration -->
         <activity
@@ -33,6 +34,10 @@
             android:exported="true"
             android:label="Forgot Password"
             android:name=".ForgotPasswordActivity" />
+        <activity
+            android:name=".PhoneLoginActivity"
+            android:exported="true"
+            android:label="Phone Login" />
 
     </application>
 

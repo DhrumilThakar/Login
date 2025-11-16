@@ -45,23 +45,36 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
+    implementation(platform(libs.androidx.compose.bom)) // Compose BOM
+    implementation(platform("com.google.firebase:firebase-bom:33.1.2")) // Firebase BOM
+
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    implementation(libs.firebase.auth)
+
+    // Firebase
+    implementation ("com.google.firebase:firebase-auth-ktx")
+
+    implementation(libs.firebase.auth) // Use the version catalog alias
+    implementation("com.google.firebase:firebase-firestore-ktx") // Keep this if you need Firestore
+
+    // Google Sign-In and Credentials
     implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.androidx.credentials.play.services.auth) // Corrected alias from your toml
     implementation(libs.googleid)
+    implementation("com.google.android.gms:play-services-auth:20.7.0") // Corrected dependency with quotes
+
+    // Material Components (already included via androidx.compose.material3 for Compose,
+    // but if you are using XML layouts with Material Design Components, this is fine)
+    implementation(libs.material)
+
+    // Test dependencies
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(platform(libs.androidx.compose.bom)) // For Compose testing
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-    implementation(libs.material) // Or the latest version
-    implementation(platform("com.google.firebase:firebase-bom:33.1.2")) // Add the Firebase BOM
-    implementation("com.google.firebase:firebase-firestore-ktx")
 }

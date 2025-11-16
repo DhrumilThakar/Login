@@ -1,6 +1,8 @@
 package com.example.authentication
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.util.Patterns
 import android.widget.*
@@ -24,6 +26,19 @@ class ForgotPasswordActivity : AppCompatActivity() {
         val resetBtn = findViewById<Button>(R.id.resetBtn)
         val backToLogin = findViewById<TextView>(R.id.backToLogin)
 
+        // Real-time email validation
+        emailInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val email = s.toString()
+                if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    emailInput.error = "Invalid email format"
+                }
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        // Handle reset password
         resetBtn.setOnClickListener {
             val email = emailInput.text.toString().trim()
 
@@ -38,12 +53,18 @@ class ForgotPasswordActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Send reset link
+            // Disable button to prevent multiple clicks
+            resetBtn.isEnabled = false
+
+            // Send password reset email
             auth.sendPasswordResetEmail(email)
                 .addOnCompleteListener { task ->
+                    // Re-enable the button
+                    resetBtn.isEnabled = true
+
                     if (task.isSuccessful) {
                         Log.d("ForgotPassword", "Reset email sent to $email")
-                        Toast.makeText(this, "Reset link sent to $email. Check your inbox.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this, "If an account exists with $email, you'll receive a reset link.", Toast.LENGTH_LONG).show()
                     } else {
                         val errorMessage = task.exception?.localizedMessage ?: "Error sending reset email"
                         Log.e("ForgotPassword", "Reset email failed", task.exception)
@@ -52,7 +73,7 @@ class ForgotPasswordActivity : AppCompatActivity() {
                 }
         }
 
-        // Optional: Back to login
+        // Navigate back to Login
         backToLogin.setOnClickListener {
             finish()
         }

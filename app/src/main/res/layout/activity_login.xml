@@ -25,8 +25,19 @@
         android:id="@+id/loginBtn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Login"
+        android:text="Log in"
         android:layout_marginTop="16dp" />
+    <Button
+        android:id="@+id/googleLoginBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Log in with Google" />
+
+    <Button
+        android:id="@+id/phoneLoginBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Log in with Phone" />
 
     <TextView
         android:id="@+id/toRegister"

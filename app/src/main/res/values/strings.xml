@@ -1,3 +1,45 @@
 <resources>
     <string name="app_name">Authentication</string>
+
+    <!-- Common -->
+    <string name="btn_login">Login</string>
+    <string name="btn_register">Register</string>
+    <string name="btn_reset_password">Reset Password</string>
+    <string name="btn_google_signin">Sign in with Google</string>
+    <string name="btn_phone_signin">Sign in with Phone</string>
+
+    <!-- Errors -->
+    <string name="error_empty_email">Email field cannot be empty</string>
+    <string name="invalid_email">Please enter a valid email address</string>
+    <string name="error_empty_password">Password field cannot be empty</string>
+    <string name="error_short_password">Password must be at least 6 characters</string>
+    <string name="error_password_format">Password must have 8+ chars, upper/lower, number &amp; special char</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="invalid_password">Enter password is incorrect</string>
+    <string name="error_empty_username">Username cannot be empty</string>
+    <string name="error_invalid_username">Username must be 3–20 characters, no special characters</string>
+    <string name="error_role_not_selected">Please select a valid role</string>
+    <string name="error_authentication_failed">Authentication failed</string>
+    <string name="google_signin_failed">Google Sign-In failed</string>
+    <string name="error_firebase_registration">Registration failed</string>
+    <string name="google_login_success">Login with Google successful</string>
+
+    <!-- Success -->
+    <string name="login_success">Login successful</string>
+    <string name="success_registration">Registration successful</string>
+    <string name="success_reset_sent">Password reset email sent</string>
+    <string name="success_user_saved">User details successfully saved</string>
+
+    <!-- Labels and Prompts -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_select_role">--Select Role--</string>
+
+    <!-- Navigation -->
+    <string name="text_to_register">Not have an account? Register</string>
+    <string name="text_to_login">Already have an account? Login</string>
+    <string name="text_back_to_login">Back to Login</string>
+    <string name="error_fill_all_fields">Please fill in all fields</string>
 </resources>
